@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import StatusBadge from "@/components/StatusBadge";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { api, kes } from "@/lib/api";
+import { servicePhoto } from "@/lib/photos";
 import type { Service, StaffCard } from "@/lib/types";
 
 import { Item, Magnetic, Reveal, Stagger } from "@/components/motion";
@@ -81,6 +82,13 @@ export default function StylePage() {
       </Reveal>
 
       {error ? <div className="alert error">{error}</div> : null}
+
+      {service ? (
+        <div className="zoomable style-photo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={servicePhoto(service)} alt={service.name} />
+        </div>
+      ) : null}
 
       <h2 style={{ fontSize: "1.4rem" }}>
         Who does {service?.name ?? "this style"}?

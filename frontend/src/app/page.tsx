@@ -19,6 +19,7 @@ import {
   Tilt,
 } from "@/components/motion";
 import { api, kes } from "@/lib/api";
+import { HERO_PHOTO, LOOKBOOK, servicePhoto } from "@/lib/photos";
 import type { GalleryPhoto, Service, StaffCard } from "@/lib/types";
 
 interface Stylist extends StaffCard {
@@ -167,18 +168,14 @@ export default function HomePage() {
           <div className="hero-side">
             <Float distance={16} duration={7}>
               <Tilt max={9} className="hero-photo-wrap">
-                {hero ? (
-                  <div className="zoomable">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className="hero-img" src={hero} alt="Salon styles" />
-                  </div>
-                ) : (
-                  <div className="hero-placeholder">
-                    <span>💇‍♀️</span>
-                    <span>💅</span>
-                    <span>✨</span>
-                  </div>
-                )}
+                <div className="zoomable">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    className="hero-img"
+                    src={hero ?? HERO_PHOTO}
+                    alt="Fresh braids and nails at CJ's Hair and Beyond"
+                  />
+                </div>
               </Tilt>
             </Float>
 
@@ -243,6 +240,13 @@ export default function HomePage() {
                           <span className="service-num" aria-hidden="true">
                             {String(index + 1).padStart(2, "0")}
                           </span>
+
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            className="service-thumb"
+                            src={servicePhoto(service)}
+                            alt={service.name}
+                          />
 
                           <span className="service-body">
                             <strong className="service-name">
@@ -396,7 +400,18 @@ export default function HomePage() {
             <span className="spinner" />
           </div>
         ) : gallery.length === 0 ? (
-          <div className="empty">Gallery photos will appear here.</div>
+          // House lookbook until the crew uploads their own work.
+          <DragRow>
+            {LOOKBOOK.map((look) => (
+              <figure className="gallery-card" key={look.src}>
+                <div className="zoomable">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={look.src} alt={look.caption} />
+                </div>
+                <figcaption className="photo-cap">{look.caption}</figcaption>
+              </figure>
+            ))}
+          </DragRow>
         ) : (
           <DragRow>
             {gallery.map((photo) => (
