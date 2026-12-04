@@ -1,6 +1,6 @@
-# The Prince Beauty Parlour (Gataka) — booking site + management system
+# CJ's Hair and Beyond (Gataka) — booking site + management system
 
-A full-stack salon app for **The Prince Beauty Parlour in Gataka**: customers
+A full-stack salon app for **CJ's Hair and Beyond in Gataka**: customers
 browse styles, see live availability and book; stylists manage a schedule and
 chat; admins run the team, gallery and campaigns.
 

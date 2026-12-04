@@ -127,7 +127,7 @@ export default function Nav() {
       <div className="container nav-inner">
         <Magnetic strength={0.18}>
           <Link href="/" className="brand">
-            The Prince Beauty Parlour
+            CJ&apos;s Hair and Beyond
           </Link>
         </Magnetic>
 

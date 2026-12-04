@@ -19,10 +19,10 @@ const display = Fraunces({
 // (e.g. on Vercel) doesn't carry them yet.
 const INSTAGRAM_URL =
   (process.env.NEXT_PUBLIC_INSTAGRAM_URL || "").trim() ||
-  "https://www.instagram.com/theprincebeautyparlour";
+  "https://www.instagram.com/cjshairandbeyond";
 const TIKTOK_URL =
   (process.env.NEXT_PUBLIC_TIKTOK_URL || "").trim() ||
-  "https://www.tiktok.com/@theprincebeautyparlour";
+  "https://www.tiktok.com/@cjshairandbeyond";
 
 // Public salon number for the footer's click-to-chat button (digits only).
 const WHATSAPP_PHONE = (process.env.NEXT_PUBLIC_WHATSAPP_PHONE || "").replace(/\D/g, "");
@@ -34,11 +34,11 @@ const WHATSAPP_HREF = WHATSAPP_PHONE
 
 export const metadata: Metadata = {
   title: {
-    default: "The Prince Beauty Parlour — Gataka",
-    template: "%s · The Prince Beauty Parlour",
+    default: "CJ's Hair and Beyond — Gataka",
+    template: "%s · CJ's Hair and Beyond",
   },
   description:
-    "The Prince Beauty Parlour, Gataka. Real prices, live stylist availability and instant booking for braids, wigs, silk presses and nails — confirm in chat or take it to WhatsApp.",
+    "CJ's Hair and Beyond, Gataka. Real prices, live stylist availability and instant booking for braids, wigs, silk presses and nails — confirm in chat or take it to WhatsApp.",
   manifest: "/manifest.json",
 };
 
@@ -70,7 +70,7 @@ export default function RootLayout({
             <div className="container row between">
               <div>
                 <strong style={{ color: "var(--pink)" }}>
-                  The Prince Beauty Parlour ✨
+                  CJ&apos;s Hair and Beyond ✨
                 </strong>{" "}
                 — Gataka&apos;s salon, walk out glowing.
               </div>
@@ -85,7 +85,7 @@ export default function RootLayout({
                     href={INSTAGRAM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="The Prince Beauty Parlour on Instagram"
+                    aria-label="CJ's Hair and Beyond on Instagram"
                   >
                     <svg
                       viewBox="0 0 24 24"
@@ -114,7 +114,7 @@ export default function RootLayout({
                     href={TIKTOK_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="The Prince Beauty Parlour on TikTok"
+                    aria-label="CJ's Hair and Beyond on TikTok"
                   >
                     <svg
                       viewBox="0 0 24 24"
